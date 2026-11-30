@@ -118,7 +118,7 @@
                     "properties": {
                       "indexes": {
                         "type": "array",
-                        "description": "The required parameters for encapsulating the template",
+                        "description": "One value per placeholder number, in order: the first fills {{1}}, the second {{2}}, and so on. Needs at least as many values as the highest placeholder number; extra values are ignored. Text or numbers; empty values are refused. Not needed for a template without placeholders.",
                         "items": {
                           "type": "string",
                           "example": "Samuel"
@@ -130,7 +130,7 @@
                       },
                       "templateId": {
                         "type": "string",
-                        "description": "The template ID",
+                        "description": "The template ID from Get Templates. The template must be approved.",
                         "example": "BLR_TID_IbZprJAfeSwsBdMJBfkv"
                       }
                     }
@@ -549,7 +549,7 @@
           "Templates"
         ],
         "summary": "Create Templates",
-        "description": "Create Templates",
+        "description": "Create a message template. It is saved as awaiting approval and cannot be used until approved.",
         "operationId": "createTemplates",
         "requestBody": {
           "content": {
@@ -559,12 +559,12 @@
                 "properties": {
                   "body": {
                     "type": "string",
-                    "description": "The standard body with possible interpolated fields",
-                    "example": "My name is {{1}} and i am from {{2}}"
+                    "description": "Required. The message text with numbered placeholders {{1}}, {{2}}... numbered from 1 with no gaps, up to {{20}}. A number may repeat.",
+                    "example": "Hi {{1}}, your order {{2}} is ready for pickup."
                   },
                   "indexes": {
                     "type": "array",
-                    "description": "The integers in a format of a string in **{{1}}** from body",
+                    "description": "Optional. The placeholder numbers are read from body; this field is accepted but not needed.",
                     "items": {
                       "type": "string",
                       "description": "",
@@ -577,17 +577,17 @@
                   },
                   "name": {
                     "type": "string",
-                    "description": "Template name",
+                    "description": "Required. Template name",
                     "example": "Welcome Message"
                   },
                   "slug": {
                     "type": "string",
-                    "description": "Template slug",
+                    "description": "Required. Template slug",
                     "example": "WLG"
                   },
                   "useCase": {
                     "type": "string",
-                    "description": "Template Use cases seprated by comma",
+                    "description": "Required. Template use cases, separated by commas",
                     "example": "business"
                   }
                 }
@@ -2036,10 +2036,6 @@
                           "maxAmount": {
                             "type": "number",
                             "description": "Maximum purchase amount"
-                          },
-                          "percentage": {
-                            "type": "number",
-                            "description": "Customer commission rate, when available"
                           }
                         }
                       }
@@ -2115,10 +2111,6 @@
                           },
                           "amount": {
                             "type": "number"
-                          },
-                          "percentage": {
-                            "type": "number",
-                            "description": "Customer commission rate, when available"
                           }
                         }
                       }
