@@ -19,6 +19,54 @@ curl --location 'https://api.bleeprs.com/api/logEntries?status=success&network=m
 
 ## Parameters
 
+{/* EKO-HIDDEN (go-live with core develop → main: replace the parameters below with this list, without the comment marks; also add `meter_type` to the row fields)
+
+Filters can be combined. Lists take several values separated by commas, for example `type=electricity,cabletv`.
+
+<RequestField name="page" type="number">
+  Page number. **Pages start at 0** (0 = first page).
+</RequestField>
+
+<RequestField name="perPage" type="number">
+  Rows per page, 1 to 100 (default 10).
+</RequestField>
+
+<RequestField name="from" type="string">
+  First day to include, `YYYY-MM-DD`, Nigeria time. `startdate` is still accepted.
+</RequestField>
+
+<RequestField name="to" type="string">
+  Last day to include, `YYYY-MM-DD`, Nigeria time (the whole day is included). `enddate` is still accepted.
+</RequestField>
+
+<RequestField name="type" type="string">
+  One or more of `airtime`, `data`, `electricity`, `cabletv`.
+</RequestField>
+
+<RequestField name="status" type="string">
+  One or more of `success`, `pending`, `failed`, `unresolved`.
+</RequestField>
+
+<RequestField name="network" type="string">
+  One or more networks or providers, for example `MTN`, `GLO`, `AIRTEL`, `9MOBILE`, a disco or a cable TV provider.
+</RequestField>
+
+<RequestField name="meterType" type="string">
+  Electricity only. One or more of `normal`, `md` (Maximum Demand), `unconfirmed`.
+</RequestField>
+
+<RequestField name="search" type="string">
+  Phone number, reference, meter number or smartcard number.
+</RequestField>
+
+<RequestField name="download" type="boolean">
+  `true` returns the rows as a CSV file.
+</RequestField>
+
+Row field added: `meter_type` — for electricity, `NMD` (normal), `MD` (Maximum Demand) or `UNKNOWN`; empty for older purchases and other types.
+
+*/}
+
 <RequestField name="page" type="number">
   Page number for pagination (default: 0)
 </RequestField>

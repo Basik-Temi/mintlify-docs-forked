@@ -1975,7 +1975,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -2206,7 +2206,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -2349,7 +2349,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -2761,7 +2761,7 @@
         },
         "responses": {
           "200": {
-            "description": "Successfully Processed",
+            "description": "Sucessfully Processed",
             "content": {
               "application/json": {
                 "schema": {
@@ -2773,7 +2773,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -2944,7 +2944,7 @@
             }
           },
           "400": {
-            "description": "The request could not be processed. Common causes: invalid payload, insufficient balance, or the purchase was declined by the provider. If the wallet was debited, it is automatically refunded.",
+            "description": "The request could not be processed. Common causes: invalid payload, insufficient balance, or the purchase was declined by the provider. If the wallet was debited, it is automatically refunded. `gatewayStatus` is `\"01\"` (`\"Invalid payload\"`) when the body is missing a required field or has the wrong type; `\"88\"` for the other refusals.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3042,7 +3042,7 @@
         },
         "responses": {
           "200": {
-            "description": "Successfully Processed",
+            "description": "Sucessfully Processed",
             "content": {
               "application/json": {
                 "schema": {
@@ -3054,7 +3054,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -3225,7 +3225,7 @@
             }
           },
           "400": {
-            "description": "The request could not be processed. Common causes: invalid payload, insufficient balance, or the purchase was declined by the provider. If the wallet was debited, it is automatically refunded.",
+            "description": "The request could not be processed. Common causes: invalid payload, insufficient balance, or the purchase was declined by the provider. If the wallet was debited, it is automatically refunded. `gatewayStatus` is `\"01\"` (`\"Invalid payload\"`) when the body is missing a required field or has the wrong type; `\"88\"` for the other refusals.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3282,7 +3282,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -3362,7 +3362,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -3426,7 +3426,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -3540,7 +3540,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
@@ -3628,7 +3628,7 @@
             "name": "orderId",
             "in": "path",
             "required": true,
-            "description": "The `requestReference` returned by the original purchase response. The value you type here is preserved across the playground — paste your real reference to test against a live transaction.",
+            "description": "The purchase's own reference: an item of `data.references` for airtime and data (not `requestReference`, which names the whole request), or `requestReference` for electricity and cable TV. The value you type here is preserved across the playground — paste a real reference to check a live transaction.",
             "schema": {
               "type": "string"
             },
@@ -3649,7 +3649,7 @@
                     },
                     "gatewayMessage": {
                       "type": "string",
-                      "example": "Successfully Processed"
+                      "example": "Sucessfully Processed"
                     },
                     "requestReference": {
                       "type": "string",
